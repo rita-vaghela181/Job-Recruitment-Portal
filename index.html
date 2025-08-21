@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recruitment Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+        }
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        .job-post, .apply-form {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #555;
+        }
+        .job-list {
+            margin-top: 20px;
+        }
+        .job-item {
+            background: #e8e8e8;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+        .student-info {
+            text-align: center;
+            margin-top: 30px;
+            padding: 10px;
+            background: #ddd;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Job Recruitment Portal</h1>
+    </header>
+    
+    <div class="container">
+        <h2>Post a Job</h2>
+        <div class="job-post">
+            <input type="text" id="jobTitle" placeholder="Job Title" required>
+            <input type="text" id="jobLocation" placeholder="Location" required>
+            <input type="text" id="jobSkills" placeholder="Required Skills (comma separated)" required>
+            <button onclick="postJob()">Post Job</button>
+        </div>
+
+        <h2>Available Jobs</h2>
+        <div class="job-list" id="jobList"></div>
+
+        <h2>Apply for a Job</h2>
+        <div class="apply-form">
+            <input type="text" id="applicantName" placeholder="Your Name" required>
+            <input type="email" id="applicantEmail" placeholder="Your Email" required>
+            <select id="jobSelect">
+                <option value="">Select Job</option>
+            </select>
+            <button onclick="applyJob()">Apply</button>
+        </div>
+    </div>
+
+    <div class="student-info">
+        Name: Rita D. Vaghela <br>
+        Enrollment No: 240905040072
+    </div>
+
+    <script>
+        let jobs = [];
+
+        function postJob() {
+            const title = document.getElementById('jobTitle').value;
+            const location = document.getElementById('jobLocation').value;
+            const skills = document.getElementById('jobSkills').value;
+
+            if (title && location && skills) {
+                const job = { title, location, skills };
+                jobs.push(job);
+                displayJobs();
+                updateJobSelect();
+                document.getElementById('jobTitle').value = '';
+                document.getElementById('jobLocation').value = '';
+                document.getElementById('jobSkills').value = '';
+            } else {
+                alert("Please fill all fields!");
+            }
+        }
+
+        function displayJobs() {
+            const jobList = document.getElementById('jobList');
+            jobList.innerHTML = '';
+            jobs.forEach((job, index) => {
+                jobList.innerHTML += `
+                    <div class="job-item">
+                        <strong>${job.title}</strong><br>
+                        Location: ${job.location}<br>
+                        Skills: ${job.skills}
+                    </div>
+                `;
+            });
+        }
+
+        function updateJobSelect() {
+            const jobSelect = document.getElementById('jobSelect');
+            jobSelect.innerHTML = '<option value="">Select Job</option>';
+            jobs.forEach((job, index) => {
+                jobSelect.innerHTML += <option value="${index}">${job.title}</option>;
+            });
+        }
+
+        function applyJob() {
+            const name = document.getElementById('applicantName').value;
+            const email = document.getElementById('applicantEmail').value;
+            const jobIndex = document.getElementById('jobSelect').value;
+
+            if (name && email && jobIndex !== '') {
+                alert(Application submitted!\nName: ${name}\nEmail: ${email}\nApplied for: ${jobs[jobIndex].title});
+                document.getElementById('applicantName').value = '';
+                document.getElementById('applicantEmail').value = '';
+                document.getElementById('jobSelect').value = '';
+            } else {
+                alert("Please fill all fields!");
+            }
+        }
+    </script>
+</body>
+</html>
